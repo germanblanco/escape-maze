@@ -6,17 +6,18 @@ Un robot está en algún lugar dentro de un laberinto. Escribe un programa que l
 
 ## Laberintos
 
-Los laberintos son archivos de texto. `#` es una pared, `.` es una casilla libre y `R` es el robot.
+Los laberintos son archivos de texto. ⬛ es una pared, ⬜ es una casilla libre y 🤖 es el robot.
+(Si no puedes escribir emojis, también valen `#` para la pared, `.` para la casilla libre y `R` para el robot.)
 El robot escapa cuando llega a una casilla libre del borde del laberinto.
 
 ```
-#######
-#...#.#
-#.#.#.#
-#.#R#.#
-#.###.#
-#.....#
-###.###
+⬛⬛⬛⬛⬛⬛⬛
+⬛⬜⬜⬜⬛⬜⬛
+⬛⬜⬛⬜⬛⬜⬛
+⬛⬜⬛🤖⬛⬜⬛
+⬛⬜⬛⬛⬛⬜⬛
+⬛⬜⬜⬜⬜⬜⬛
+⬛⬛⬛⬜⬛⬛⬛
 ```
 
 ## Tu código
@@ -44,7 +45,7 @@ Mira `C0.py` para ver un ejemplo (un algoritmo malo: ¿puedes hacerlo mejor?).
 python3 maze.py C0.py M0.txt
 ```
 
-Se dibuja el camino del robot sobre el laberinto y después el resultado, por ejemplo:
+Se dibuja el camino del robot (🟨) sobre el laberinto y después el resultado, por ejemplo:
 
 ```
 C3.py on M4.txt: ✅ escaped in 11 steps

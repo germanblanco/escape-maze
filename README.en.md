@@ -6,17 +6,18 @@ A robot is somewhere inside a maze. Write a program that gets it out of *any* ma
 
 ## Mazes
 
-Mazes are text files. `#` is a wall, `.` is a free cell and `R` is the robot.
+Mazes are text files. ⬛ is a wall, ⬜ is a free cell and 🤖 is the robot.
+(If you can't type emojis, `#` for a wall, `.` for a free cell and `R` for the robot also work.)
 The robot escapes when it reaches a free cell on the edge of the maze.
 
 ```
-#######
-#...#.#
-#.#.#.#
-#.#R#.#
-#.###.#
-#.....#
-###.###
+⬛⬛⬛⬛⬛⬛⬛
+⬛⬜⬜⬜⬛⬜⬛
+⬛⬜⬛⬜⬛⬜⬛
+⬛⬜⬛🤖⬛⬜⬛
+⬛⬜⬛⬛⬛⬜⬛
+⬛⬜⬜⬜⬜⬜⬛
+⬛⬛⬛⬜⬛⬛⬛
 ```
 
 ## Your code
@@ -44,7 +45,7 @@ See `C0.py` for an example (a bad algorithm: can you do better?).
 python3 maze.py C0.py M0.txt
 ```
 
-The robot's path is drawn on the maze, followed by the result, for example:
+The robot's path (🟨) is drawn on the maze, followed by the result, for example:
 
 ```
 C3.py on M4.txt: ✅ escaped in 11 steps

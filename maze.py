@@ -21,6 +21,7 @@ Extra commands for algorithms that need memory:
     robot.position()         -> (row, column), for example (3, 5)
     robot.facing()           -> "N", "E", "S" or "W"
 
+Mazes are drawn with ⬛ (wall), ⬜ (free cell) and 🤖 (the robot).
 The robot always starts facing north (up). Its battery lasts 1000 moves.
 
 To test code against a maze:
@@ -34,6 +35,10 @@ import sys
 DIRECTIONS = ["N", "E", "S", "W"]
 DELTA = {"N": (-1, 0), "E": (0, 1), "S": (1, 0), "W": (0, -1)}
 BATTERY = 1000
+
+# How mazes are drawn. Emojis all have the same width, so mazes look right
+# anywhere (Padlet, chat...). The old keyboard symbols # . R also work.
+WALL, FREE, ROBOT, TRAIL = "⬛", "⬜", "🤖", "🟨"
 
 
 class Crash(Exception):
@@ -103,8 +108,15 @@ class Robot:
 
 
 def load_maze(filename):
-    with open(filename) as f:
-        grid = [list(line.rstrip("\n")) for line in f if line.strip()]
+    with open(filename, encoding="utf-8") as f:
+        text = f.read().replace("\ufe0f", "")  # drop invisible emoji variation marks
+    grid = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        line = line.replace(WALL, "#").replace(ROBOT, "R").replace(FREE, ".")
+        grid.append(list(line))
     width = max(len(row) for row in grid)
     grid = [row + ["#"] * (width - len(row)) for row in grid]
     for r, row in enumerate(grid):
@@ -112,7 +124,7 @@ def load_maze(filename):
             if cell == "R":
                 row[c] = "."
                 return grid, r, c
-    raise ValueError(f"{filename}: no robot 'R' found in the maze")
+    raise ValueError(f"{filename}: no robot {ROBOT} found in the maze")
 
 
 def load_code(filename):
@@ -125,11 +137,11 @@ def load_code(filename):
 
 
 def show(grid, path):
-    picture = [row[:] for row in grid]
+    picture = [[WALL if cell == "#" else FREE for cell in row] for row in grid]
     for r, c in path:
-        picture[r][c] = "*"
+        picture[r][c] = TRAIL
     sr, sc = path[0]
-    picture[sr][sc] = "R"
+    picture[sr][sc] = ROBOT
     print("\n".join("".join(row) for row in picture))
 
 
