@@ -1,11 +1,13 @@
-# Escape the Maze
+# Salir del laberinto
 
-A robot is somewhere inside a maze. Write a program that gets it out of *any* maze.
+*[Read in English](README.en.md)*
 
-## Mazes
+Un robot está en algún lugar dentro de un laberinto. Escribe un programa que lo saque de *cualquier* laberinto.
 
-Mazes are text files. `#` is a wall, `.` is a free cell and `R` is the robot.
-The robot escapes when it reaches a free cell on the edge of the maze.
+## Laberintos
+
+Los laberintos son archivos de texto. `#` es una pared, `.` es una casilla libre y `R` es el robot.
+El robot escapa cuando llega a una casilla libre del borde del laberinto.
 
 ```
 #######
@@ -17,33 +19,35 @@ The robot escapes when it reaches a free cell on the edge of the maze.
 ###.###
 ```
 
-## Your code
+## Tu código
 
-Your file must define one function, `escape(robot)`. The robot can only sense the cells next to it:
+Tu archivo debe definir una función, `escape(robot)`. El robot solo puede detectar las casillas que tiene al lado:
 
-| Command | What it does |
+| Instrucción | Qué hace |
 |---|---|
-| `robot.front_is_clear()` | `True` if there's no wall in front |
-| `robot.left_is_clear()` | `True` if there's no wall to the left |
-| `robot.right_is_clear()` | `True` if there's no wall to the right |
-| `robot.move()` | One step forward (crashes if there's a wall!) |
-| `robot.turn_left()` / `robot.turn_right()` | Turns 90° without moving |
-| `robot.escaped()` | `True` once the robot has reached the exit |
-| `robot.position()` | `(row, col)`, useful for remembering where you've been |
-| `robot.facing()` | `"N"`, `"E"`, `"S"` or `"W"` |
+| `robot.front_is_clear()` | `True` si no hay pared delante |
+| `robot.left_is_clear()` | `True` si no hay pared a la izquierda |
+| `robot.right_is_clear()` | `True` si no hay pared a la derecha |
+| `robot.move()` | Avanza una casilla (¡se choca si hay una pared!) |
+| `robot.turn_left()` / `robot.turn_right()` | Gira 90° sin moverse |
+| `robot.escaped()` | `True` cuando el robot ha llegado a la salida |
+| `robot.position()` | `(fila, columna)`, útil para recordar por dónde has pasado |
+| `robot.facing()` | `"N"`, `"E"`, `"S"` u `"W"` (norte, este, sur, oeste) |
 
-The robot starts facing north (up). Its battery lasts 1000 moves.
+El robot empieza mirando al norte (hacia arriba). Su batería dura 1000 movimientos.
 
-See `C0.py` for an example (a bad algorithm: can you do better?).
+Mira `C0.py` para ver un ejemplo (un algoritmo malo: ¿puedes hacerlo mejor?).
 
-## Testing
+## Pruebas
 
 ```
 python3 maze.py C0.py M0.txt
 ```
 
-The robot's path is drawn on the maze, followed by the result, for example:
+Se dibuja el camino del robot sobre el laberinto y después el resultado, por ejemplo:
 
 ```
 C3.py on M4.txt: ✅ escaped in 11 steps
 ```
+
+(`escaped in 11 steps` = escapó en 11 pasos; `battery empty` = se quedó sin batería; `crashed into a wall` = se chocó contra una pared.)
